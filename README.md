@@ -31,4 +31,4 @@ Para ejecutar un día, pon tu input en `AÑO/DÍA/input.txt`. Los inputs están 
 | Año  | Días   | Notas |
 |------|--------|-------|
 | 2025 | 1–12 ⭐⭐ | El día 12 tiene una sola parte |
-| 2026 | 1–3      | En curso |
+| 2026 | 1–3 ⭐⭐  | En curso |
