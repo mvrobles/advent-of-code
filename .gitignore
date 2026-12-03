@@ -1,0 +1,9 @@
+# Entorno
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# Inputs personales de Advent of Code (no se deben publicar)
+*/*/input.txt

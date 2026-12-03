@@ -1,0 +1,14 @@
+[project]
+name = "advent-of-code"
+version = "0.1.0"
+description = "Mis soluciones de Advent of Code 2025 y 2026"
+requires-python = ">=3.12"
+dependencies = [
+    "cvxpy>=1.9.4",
+    "cylp>=0.94.3",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "scipy",
+    "shapely",
+    "tqdm>=4.70.1",
+]
