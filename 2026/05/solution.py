@@ -1,10 +1,13 @@
 """Advent of Code 2026 - Día 05"""
+import sys
 from pathlib import Path
 from itertools import product
 
+sys.setrecursionlimit(100000)
+
 
 def append_number(display, num: str):
-    return display + num
+    return str(int(display + num))
 
 def multiply_number(display: str, num: str):
     return str(int(display) * int(num))
@@ -57,6 +60,27 @@ def possible_displays_sum(puzzle_input, up_to=3):
     return sum(possible_displays)
 
 
+# node = numero que queda en el display
+def get_node_neighbours(node, instructions):
+    neighbours = set()
+    for ins in instructions:
+        new_display = ins(node)
+        if len(new_display) <= 4:
+            neighbours.add(new_display)
+    return neighbours
+
+def dfs_util(node, visited, instructions):
+    visited.add(node)
+    for neighbour in get_node_neighbours(node, instructions):
+        if neighbour not in visited:
+            dfs_util(neighbour, visited, instructions)
+
+def dfs(node, instructions):
+    visited = set()
+    dfs_util(node, visited, instructions)
+    return sum(int(x) for x in visited)
+
+
 def parse(path):
     return open(path).read().strip()
 
@@ -65,6 +89,11 @@ def part1(data):
     return possible_displays_sum(data, 3)
 
 
+def part2(data):
+    return dfs("0", parse_instructions(data))
+
+
 if __name__ == "__main__":
     data = parse(Path(__file__).parent / "input.txt")
     print("Parte 1:", part1(data))
+    print("Parte 2:", part2(data))
